@@ -34,7 +34,7 @@ header > .title,
 header > .title:visited {
     color: var(--primary);
     font-family: var(--font-heading);
-    font-size: 1.55rem;
+    font-size: 1.3rem;
     font-weight: 650;
     letter-spacing: -0.015em;
 }
@@ -108,6 +108,13 @@ body > header nav .search-trigger:hover {
     line-height: 1.25;
 }
 
+/* Home headings step down from the page h1 so they do not compete with it
+   or with the header title. */
+.content.home h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.2rem;
+}
+
 .home ol {
     padding-inline-start: 1.6em;
 }
@@ -150,7 +157,7 @@ article > h1 {
 }
 
 .content:not(.home) h1,
-.content h2:not(:has(+ .blog-posts)) {
+.content:not(.home) h2:not(:has(+ .blog-posts)) {
     padding-bottom: 0.3em;
     border-bottom: 1px solid var(--border);
 }
