@@ -2,7 +2,7 @@
 <html lang="{{ with .Site.Language.Locale }}{{ . }}{{ else }}en-US{{ end }}">
 
 <head>
-  {{- $palettes := slice "paper" "ocean" "forest" -}}
+  {{- $palettes := slice "paper" "ocean" "forest" "ink" -}}
   {{- $palette := .Site.Params.palette | default "paper" -}}
   {{- if not (in $palettes $palette) }}{{ $palette = "paper" }}{{ end -}}
   <script>!function(){var e=document.documentElement,t=localStorage.getItem('stark-theme'),p={{ $palette | jsonify | safeJS }};t?e.setAttribute('data-theme',t):window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches&&e.setAttribute('data-theme','dark');e.setAttribute('data-palette',p)}();</script>

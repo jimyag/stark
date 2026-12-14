@@ -44,14 +44,20 @@
   {{ range $byYear }}
   <div class="year-section">
     <h3 id="year-{{ .Key }}" class="year-header">{{ .Key }} <span class="year-count">({{ len .Pages }})</span></h3>
-    <ul class="blog-posts">
-      {{ range .Pages }}
-      <li>
-        <span><i><time datetime='{{ .Date.Format "2006-01-02" }}' pubdate>{{ .Date.Format "2006-01-02" }}</time></i></span>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </li>
-      {{ end }}
-    </ul>
+    {{/* GroupByDate reverses ties, so reverse the year list first to preserve their order. */}}
+    {{ range .Pages.Reverse.GroupByDate "2006-01" }}
+    <section class="month-section">
+      <h4 id="month-{{ .Key }}">{{ (index .Pages 0).Date.Format (i18n "month_format") }} <span class="year-count">({{ len .Pages }})</span></h4>
+      <ul class="blog-posts">
+        {{ range .Pages }}
+        <li>
+          <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
   </div>
   {{ end }}
 

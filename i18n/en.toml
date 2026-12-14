@@ -1,3 +1,9 @@
+[month_format]
+other = "January"
+
+[recent_posts]
+other = "Recent posts"
+
 [toc]
 other = "Table of Contents"
 

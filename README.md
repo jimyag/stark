@@ -20,7 +20,9 @@ Live demo: [jimyag.com](https://jimyag.com)
 - Math rendering — MathJax loaded automatically only on pages with math delimiters outside code blocks
 - Enhanced SEO — canonical URL, Open Graph, Twitter Card, schema.org structured data (WebSite, Person, BlogPosting, BreadcrumbList)
 - Auto image optimization — local images resized to max 1200 px width and converted to WebP at build time
-- Year-grouped post list with pinned posts at the top, pagination support
+- Posts grouped by year and month with counts per page, with pinned posts listed separately at the top
+- Homepage lists the five most recent posts from the blog section by date, excluding drafts and future publications
+- Footer shows the configured copyright, GitHub profile and home RSS feed when available
 - Prev/Next post navigation at the bottom of each post
 - Related posts section at the bottom of each post (matched by tags)
 - CJK-aware word count, estimated reading time, and last modified date in the post header
@@ -31,7 +33,11 @@ Live demo: [jimyag.com](https://jimyag.com)
 
 ## Typography
 
-Stark bundles the 0xProto webfont for Latin text, code, and UI details. The font
+The `ink` palette follows Primer Light and Dark Dimmed for text, links,
+backgrounds and borders. It uses system sans-serif fonts for headings and
+body text and keeps 0xProto for code.
+
+The other palettes use the bundled 0xProto webfont for Latin text, code, and UI details. The font
 files live in `static/fonts/` and are licensed under the SIL Open Font License;
 see `static/fonts/0xProto-LICENSE.txt`. Headings prefer local `Noto Serif SC`,
 `Source Han Serif SC`, and `Songti SC` fonts before falling back to a system
@@ -100,7 +106,7 @@ tags = "/blog/:slug"
   weight = 2
 
 [params]
-palette          = "paper"                # paper, ocean, or forest
+palette          = "paper"                # paper, ocean, forest, or ink
 description      = "A minimal blog about software engineering"
 favicon          = "images/favicon.png"   # path under /static
 images           = ["images/share.png"]   # default OG share image

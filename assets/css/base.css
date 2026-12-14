@@ -159,6 +159,90 @@
     --theme-glow: rgba(138, 203, 231, 0.09);
   }
 
+  /* https://unpkg.com/@primer/primitives/dist/css/functional/themes/light.css */
+  html[data-palette="ink"] {
+    --font-body: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-heading: var(--font-body);
+    --nav-accent: #fd8c73;
+    --theme: #ffffff;
+    --entry: #ffffff;
+    --primary: #1f2328;
+    --secondary: #59636e;
+    --tertiary: #d1d9e0;
+    --content: #1f2328;
+    --code-bg: #f6f8fa;
+    --code-inline-bg: #818b981f;
+    --code-text: #1f2328;
+    --code-muted: #59636e;
+    --code-keyword: #cf222e;
+    --code-function: #6639ba;
+    --code-string: #0a3069;
+    --code-number: #0550ae;
+    --code-type: #6639ba;
+    --code-constant: #0550ae;
+    --code-comment: #59636e;
+    --code-error: #82071e;
+    --code-border: #d1d9e0;
+    --code-selection: #0969da33;
+    --border: #d1d9e0;
+    --surface-muted: #f6f8fa;
+    --surface-subtle: #eff2f5;
+    --link: #0969da;
+    --link-hover: #0550ae;
+    --link-visited: #6639ba;
+    --focus: #0969da;
+    --on-primary: #ffffff;
+    --on-link: #ffffff;
+    --success: #1a7f37;
+    --success-text: #ffffff;
+    --mark-bg: #fff8c5;
+    --mark-text: #633c01;
+    --notion-card: #ffffff;
+    --notion-shadow: 0 1px 2px rgba(31, 35, 40, 0.05), 0 14px 40px rgba(31, 35, 40, 0.07);
+    --theme-glow: rgba(22, 98, 127, 0.07);
+  }
+
+  /* https://unpkg.com/@primer/primitives/dist/css/functional/themes/dark-dimmed.css */
+  html[data-theme="dark"][data-palette="ink"] {
+    --nav-accent: #ec775c;
+    --theme: #212830;
+    --entry: #2a313c;
+    --primary: #d1d7e0;
+    --secondary: #9198a1;
+    --tertiary: #3d444d;
+    --content: #d1d7e0;
+    --code-bg: #262c36;
+    --code-inline-bg: #656c7633;
+    --code-text: #d1d7e0;
+    --code-muted: #9198a1;
+    --code-keyword: #f47067;
+    --code-function: #dcbdfb;
+    --code-string: #96d0ff;
+    --code-number: #6cb6ff;
+    --code-type: #dcbdfb;
+    --code-constant: #6cb6ff;
+    --code-comment: #9198a1;
+    --code-error: #ff938a;
+    --code-border: #3d444d;
+    --code-selection: #316dcab3;
+    --border: #3d444d;
+    --surface-muted: #262c36;
+    --surface-subtle: #2f3742;
+    --link: #478be6;
+    --link-hover: #96d0ff;
+    --link-visited: #dcbdfb;
+    --focus: #478be6;
+    --on-primary: #212830;
+    --on-link: #212830;
+    --success: #57ab5a;
+    --success-text: #212830;
+    --mark-bg: #c6902666;
+    --mark-text: #f0f6fc;
+    --notion-card: #262c36;
+    --notion-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 16px 44px rgba(0, 0, 0, 0.26);
+    --theme-glow: rgba(138, 203, 231, 0.09);
+  }
+
   /* Matcha Zen: https://github.com/dualface/matcha-zen-theme (MIT). */
   html[data-palette="forest"] {
     --theme: #f5f7ea;

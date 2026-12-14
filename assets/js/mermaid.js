@@ -43,8 +43,6 @@ function preserveMermaidSize(block) {
     const svg = block.querySelector('svg');
     const viewBox = svg?.viewBox?.baseVal;
     if (!viewBox?.width || !viewBox?.height) return;
-    const contentWidth = block.closest('.content')?.clientWidth || block.clientWidth;
-    block.classList.toggle('mermaid-compact', viewBox.width <= contentWidth - 48);
     svg.style.width = `${viewBox.width}px`;
     svg.style.height = `${viewBox.height}px`;
     svg.style.maxWidth = 'none';

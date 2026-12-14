@@ -11,7 +11,7 @@ pre,
     position: relative;
     overflow: hidden;
     border: 1px solid var(--code-border);
-    border-radius: 12px;
+    border-radius: 6px;
     background: var(--code-bg);
 }
 

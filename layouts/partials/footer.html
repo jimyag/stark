@@ -1,1 +1,4 @@
-{{ if ne .Site.Params.hideMadeWithLine true }}Made with <a href="https://github.com/jimyag/stark">Hugo Stark</a>{{ end }}
+{{ with .Site.Copyright }}<span>{{ . }}</span>{{ end }}
+{{ if ne .Site.Params.hideMadeWithLine true }}<span>Made with <a href="https://github.com/jimyag/stark">Hugo Stark</a></span>{{ end }}
+{{ with .Site.Params.social.github }}<a href="https://github.com/{{ . }}">GitHub</a>{{ end }}
+{{ with .Site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}

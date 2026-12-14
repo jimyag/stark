@@ -44,7 +44,6 @@
 
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      btn.textContent = theme === 'dark' ? '☀' : '☾';
       btn.setAttribute('aria-label', theme === 'dark' ? i18n.themeLight : i18n.themeDark);
       document.dispatchEvent(new CustomEvent('stark:theme-change', { detail: { theme } }));
     }
@@ -742,6 +741,7 @@
       try {
         const resp = await fetch(config.searchIndexURL || '/index.json');
         searchData = await resp.json();
+        if (!modal.hidden) search(input.value);
       } catch (e) {
         console.error('Failed to load search index', e);
       }

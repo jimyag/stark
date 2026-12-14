@@ -1,3 +1,9 @@
+[month_format]
+other = "1月"
+
+[recent_posts]
+other = "最近文章"
+
 [toc]
 other = "目录"
 

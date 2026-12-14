@@ -1,4 +1,23 @@
 {{ define "main" }}
-{{ .Content }}
+<div class="content home">
+  {{ .Content }}
+  {{ with .Site.GetPage "/blog" }}
+    {{ $posts := where .RegularPagesRecursive "Draft" false }}
+    {{ $posts = where $posts "PublishDate" "le" now }}
+    {{ with first 5 $posts.ByDate.Reverse }}
+    <section>
+      <h2>{{ i18n "recent_posts" }}</h2>
+      <ul class="blog-posts">
+        {{ range . }}
+        <li>
+          <span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (default "2006-01-02" .Site.Params.dateFormat) }}</time></span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+</div>
 {{- partial "mdx.html" . -}}
 {{ end }}
