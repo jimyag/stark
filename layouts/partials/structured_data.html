@@ -2,16 +2,15 @@
 {{- $siteURL := .Site.BaseURL -}}
 {{- $authorName := .Site.Params.author.name | default "" -}}
 {{- $defaultDescription := .Site.Params.description | default "" -}}
+{{- $personID := printf "%s#person" $siteURL -}}
 
-{{- $webSite := dict
+{{- $person := dict
   "@context" "https://schema.org"
-  "@type" "WebSite"
-  "name" $siteName
+  "@type" "Person"
+  "@id" $personID
+  "name" $authorName
   "url" $siteURL
 -}}
-<script type="application/ld+json">{{ $webSite | jsonify | safeJS }}</script>
-
-{{- if $authorName -}}
 {{- $sameAs := slice -}}
 {{- with .Site.Params.social.github -}}
   {{- $sameAs = $sameAs | append (printf "https://github.com/%s" .) -}}
@@ -22,15 +21,20 @@
 {{- with .Site.Params.social.twitter -}}
   {{- $sameAs = $sameAs | append (printf "https://twitter.com/%s" .) -}}
 {{- end -}}
-{{- $person := dict
-  "@context" "https://schema.org"
-  "@type" "Person"
-  "name" $authorName
-  "url" $siteURL
--}}
 {{- if gt (len $sameAs) 0 -}}
   {{- $person = merge $person (dict "sameAs" $sameAs) -}}
 {{- end -}}
+
+{{- $webSite := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "@id" (printf "%s#website" $siteURL)
+  "name" $siteName
+  "url" $siteURL
+  "publisher" (dict "@id" $personID)
+-}}
+<script type="application/ld+json">{{ $webSite | jsonify | safeJS }}</script>
+{{- if $authorName -}}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
 {{- end -}}
 
@@ -57,6 +61,7 @@
     {{- end -}}
   {{- end -}}
 
+  {{- $author := dict "@id" $personID -}}
   {{- $blogPosting := dict
     "@context" "https://schema.org"
     "@type" "BlogPosting"
@@ -65,8 +70,8 @@
     "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
     "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
     "mainEntityOfPage" .Permalink
-    "author" (dict "@type" "Person" "name" $authorName)
-    "publisher" (dict "@type" "Person" "name" $authorName)
+    "author" $author
+    "publisher" $author
   -}}
   {{- if ne $image "" -}}
     {{- $blogPosting = merge $blogPosting (dict "image" $image) -}}

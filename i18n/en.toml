@@ -70,6 +70,12 @@ other = "Loading GitHub file…"
 [github_error]
 other = "GitHub file loading failed: "
 
+[video]
+other = "Video"
+
+[video_download]
+other = "Download video"
+
 [github_collapse]
 other = "Collapse"
 

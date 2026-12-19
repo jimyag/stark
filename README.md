@@ -26,7 +26,7 @@ Live demo: [jimyag.com](https://jimyag.com)
 - Prev/Next post navigation at the bottom of each post
 - Related posts section at the bottom of each post (matched by tags)
 - CJK-aware word count, estimated reading time, and last modified date in the post header
-- Callout and details shortcodes
+- Callout, details, and video shortcodes
 - Analytics — Plausible and Google Analytics 4 (opt-in, no script injected unless configured)
 - i18n — English and Chinese built-in, extensible to any language
 - Dark mode — automatic, follows system preference
@@ -462,6 +462,24 @@ The URL must point to a public `github.com/<owner>/<repo>/blob/<ref>/<path>`
 file. The browser requests the corresponding `raw.githubusercontent.com` URL.
 Invalid URLs, missing files, request failures, and files larger than 5 MiB are
 shown as errors in the article.
+
+### Video Shortcode
+
+Render an HTML5 video stored as a page resource:
+
+```markdown
+{{</* video
+  src="files/demo.mp4"
+  width="1312"
+  height="814"
+  label="Demo video"
+*/>}}
+```
+
+`src` must match a file in the current page bundle. `width` and `height` are
+optional but recommended so the browser can reserve the correct aspect ratio.
+`label` sets the accessible name. The player uses native controls, loads
+metadata only, and keeps a download link as a fallback.
 
 ### Details Shortcode
 

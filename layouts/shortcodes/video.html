@@ -1,0 +1,13 @@
+{{- $src := .Get "src" -}}
+{{- $label := .Get "label" | default (i18n "video") -}}
+{{- $width := .Get "width" -}}
+{{- $height := .Get "height" -}}
+{{- $resource := .Page.Resources.GetMatch $src -}}
+{{- if not $resource -}}
+  {{- errorf "video shortcode: resource %q not found in %s" $src .Page.File.Path -}}
+{{- else -}}
+<video{{ with $width }} width="{{ . }}"{{ end }}{{ with $height }} height="{{ . }}"{{ end }} controls preload="metadata" playsinline aria-label="{{ $label }}">
+  <source src="{{ $resource.RelPermalink }}" type="video/mp4">
+  <a href="{{ $resource.RelPermalink }}">{{ i18n "video_download" }}</a>
+</video>
+{{- end -}}
